@@ -1,4 +1,4 @@
-package br.com.ada.movieapp
+package br.com.ada.movieapp.screens.home
 
 import android.util.Log
 import androidx.compose.foundation.clickable
@@ -33,10 +33,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import br.com.ada.movieapp.navigation.MovieScreens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyApp() {
+fun HomeScreen(
+    navController: NavController
+) {
     Scaffold(
         topBar = {
             Surface(
@@ -62,13 +66,17 @@ fun MyApp() {
             }
         }
     ) { innerPadding ->
-        MainContent(innerPadding)
+        MainContent(
+            navController = navController,
+            innerPadding = innerPadding,
+
+        )
     }
 }
 
-@Preview(showBackground = true)
 @Composable
 fun MainContent(
+    navController: NavController,
     innerPadding: PaddingValues = PaddingValues(),
     movieTitleList: List<String> = listOf(
         "The Shawshank Redemption",
@@ -94,7 +102,7 @@ fun MainContent(
                 MovieRow(
                     movieTitle = movieTitle,
                     onItemClick = { movieTitle ->
-                        Log.d("TAG", "Movie Title: $movieTitle")
+                        navController.navigate(route = MovieScreens.DetailsScreen.name)
                     }
                 )
             }
