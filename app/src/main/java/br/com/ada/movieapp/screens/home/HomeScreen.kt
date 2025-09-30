@@ -102,7 +102,9 @@ fun MainContent(
                 MovieRow(
                     movieTitle = movieTitle,
                     onItemClick = { movieTitle ->
-                        navController.navigate(route = MovieScreens.DetailsScreen.name)
+                        navController.navigate(
+                            route = MovieScreens.DetailsScreen.name + "/$movieTitle"
+                        )
                     }
                 )
             }
