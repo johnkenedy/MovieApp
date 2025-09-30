@@ -1,5 +1,7 @@
 package br.com.ada.movieapp
 
+import android.util.Log
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -89,19 +91,30 @@ fun MainContent(
             modifier = Modifier.padding(4.dp)
         ) {
             items(movieTitleList) { movieTitle ->
-                MovieRow(movieTitle)
+                MovieRow(
+                    movieTitle = movieTitle,
+                    onItemClick = { movieTitle ->
+                        Log.d("TAG", "Movie Title: $movieTitle")
+                    }
+                )
             }
         }
     }
 }
 
 @Composable
-fun MovieRow(movieTitle: String) {
+fun MovieRow(
+    movieTitle: String,
+    onItemClick: (String) -> Unit
+) {
     Card(
         modifier = Modifier
             .padding(4.dp)
             .fillMaxWidth()
-            .height(100.dp),
+            .height(100.dp)
+            .clickable{
+                onItemClick(movieTitle)
+            },
         shape = RoundedCornerShape(corner = CornerSize(4.dp)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
